@@ -523,7 +523,13 @@ function vr_enqueue_theme_settings_media($hook_suffix) {
 add_action('admin_enqueue_scripts', 'vr_enqueue_theme_settings_media');
 
 function vr_render_theme_assets() {
-    wp_enqueue_style('vetritual-theme-style', get_template_directory_uri() . '/assets/css/theme.css', array(), VR_THEME_VERSION);
+    $theme_stylesheet = '/assets/css/theme.css';
+    wp_enqueue_style(
+        'vetritual-theme-style',
+        get_template_directory_uri() . $theme_stylesheet,
+        array(),
+        (string) filemtime(get_template_directory() . $theme_stylesheet)
+    );
     wp_enqueue_style('vetritual-legal-style', get_template_directory_uri() . '/assets/css/legal.css', array('vetritual-theme-style'), '1.0');
     // Include the small mobile layer in HTML so cached theme assets cannot hide layout fixes.
     wp_add_inline_style('vetritual-legal-style', file_get_contents(get_template_directory() . '/assets/css/mobile.css'));

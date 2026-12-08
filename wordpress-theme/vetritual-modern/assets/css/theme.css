@@ -646,13 +646,13 @@ body.vr-site .vr-button--ghost {
 
 .vr-service-media img {
   position: absolute;
-  inset: 16px;
+  inset: 0;
   display: block;
-  width: calc(100% - 32px);
-  height: calc(100% - 32px);
+  width: 100%;
+  height: 100%;
   max-width: none;
   max-height: none;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center center;
 }
 
@@ -713,11 +713,6 @@ body.vr-site .vr-button--ghost {
 }
 
 .vr-service-media--transport img {
-  object-position: center bottom;
-}
-
-.vr-service-media--cats img {
-  object-fit: contain;
   object-position: center bottom;
 }
 
@@ -1946,11 +1941,6 @@ body.vr-site .vr-section--tint .vr-about__copy p {
   .vr-service-media {
     height: clamp(178px, 52vw, 216px);
     margin: -16px -16px 14px;
-  }
-
-  .vr-service-media--cats img {
-    object-fit: contain;
-    object-position: center bottom;
   }
 
   .vr-services h3,
