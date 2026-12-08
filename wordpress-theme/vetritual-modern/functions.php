@@ -531,6 +531,7 @@ function vr_render_theme_assets() {
         // Keep every menu item reachable on short landscape phone viewports.
         wp_add_inline_style('vetritual-legal-style', '@media (max-width: 980px) { .page-template-page-legal .vr-nav.is-open { max-height: calc(100vh - 94px); max-height: calc(100dvh - 94px); overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; } }');
     }
+    wp_enqueue_script('vetritual-typography', get_template_directory_uri() . '/assets/js/typography.js', array(), VR_THEME_VERSION, true);
     wp_enqueue_script('vetritual-theme-js', get_template_directory_uri() . '/assets/js/theme.js', array(), VR_THEME_VERSION, true);
     wp_localize_script(
         'vetritual-theme-js',
