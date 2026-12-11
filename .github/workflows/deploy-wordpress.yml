@@ -9,6 +9,7 @@ on:
       - "wordpress-plugins/**"
       - "legal-documents/**"
       - "tools/publish-legal-documents.php"
+        - "tools/publish-payment-terms.php"
       - "scripts/deploy-wordpress.sh"
       - ".github/workflows/deploy-wordpress.yml"
   workflow_dispatch:
@@ -101,7 +102,9 @@ jobs:
           cp -a wordpress-theme/vetritual-modern "$stage_dir/wp-content/themes/vetritual-modern"
           cp -a legal-documents "$stage_dir/legal-documents"
           cp tools/publish-legal-documents.php "$stage_dir/legal-documents/publish.php"
+          cp tools/publish-payment-terms.php "$stage_dir/legal-documents/publish-payment-terms.php"
           php -l "$stage_dir/legal-documents/publish.php"
+          php -l "$stage_dir/legal-documents/publish-payment-terms.php"
 
           if [[ -d wordpress-plugins ]]; then
             cp -a wordpress-plugins/. "$stage_dir/wp-content/plugins/"

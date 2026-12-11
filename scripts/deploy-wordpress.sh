@@ -360,6 +360,7 @@ deploy_release() {
   update_individual_cremation_prices_20260925 "$root"
   update_euthanasia_prices_20261001 "$root"
   wp --path="$root" eval-file "$release/legal-documents/publish.php" "$release/legal-documents"
+  wp --path="$root" eval-file "$release/legal-documents/publish-payment-terms.php" "$release/legal-documents"
   write_state "$state_file" switched "$sha" "$previous_target" "$release"
 
   wp --path="$root" cache flush --quiet

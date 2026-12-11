@@ -26,6 +26,17 @@ function vr_setup_theme() {
 }
 add_action('after_setup_theme', 'vr_setup_theme');
 
+function vr_filter_cookie_banner_menu_items($items, $args) {
+    if ($args->menu_class !== 'vr-cookie-banner__links') {
+        return $items;
+    }
+
+    return array_filter($items, static function ($item) {
+        return ! in_array('vr-footer-only', (array) $item->classes, true);
+    });
+}
+add_filter('wp_nav_menu_objects', 'vr_filter_cookie_banner_menu_items', 10, 2);
+
 function vr_get_page_seo_meta($post_id, $meta_key) {
     return trim(wp_strip_all_tags((string) get_post_meta((int) $post_id, $meta_key, true)));
 }
