@@ -9,7 +9,7 @@ on:
       - "wordpress-plugins/**"
       - "legal-documents/**"
       - "tools/publish-legal-documents.php"
-        - "tools/publish-payment-terms.php"
+      - "tools/publish-payment-terms.php"
       - "scripts/deploy-wordpress.sh"
       - ".github/workflows/deploy-wordpress.yml"
   workflow_dispatch:
